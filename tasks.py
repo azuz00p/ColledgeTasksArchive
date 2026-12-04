@@ -1,5 +1,8 @@
 from functions import *
-from big_tasks.readers_diary import diary as task1
+from big_tasks.readers_diary import diary as task_1
+from random import *
+from statistics import *
+from datetime import *
 
 # Шаблон для расширения
 """
@@ -181,7 +184,7 @@ class T0611():
         print(list)
 
 class T1611():
-    task1()
+    task_1(True)
 
 class T1711():
     def task1():
@@ -219,3 +222,87 @@ class T1911():
 
     def task5():
         to_minutes(int(input()), int(input()))
+
+class T2311():
+    def task1(x, y):
+        power(x, y)
+
+    def task2(num):
+        root(num)
+
+class T2411():
+    def task1(r):
+        circle(r)
+
+    def task2(s):
+        paint(s)
+
+    def task3(a, b):
+        distance(a, b)
+
+class T2611():
+    def task1():
+        print(random())
+
+    def task2():
+        print(randint(10, 20))
+
+    def task3():
+        dice()
+
+    def task4(lst=["яболко", "банан", "киви", "ананас", "груша"]):
+        print(choice(lst))
+
+    def task5():
+        coin()
+
+class T3011():
+    def task1(lst=[-15, -10, -1, 0, 3, 8, 10]):
+        print(mean(lst), median(lst), mode(lst))
+
+    def task2(lst=[]):
+        for i in range(14):
+            lst.append(int(input()))
+        print(mean(lst), median(lst), mode(lst))
+
+class T0112():
+    def task1():
+        road_time()
+
+    def task2():
+        sleep_time()
+
+class T0312():
+    def task1():
+        print(datetime.now())
+
+    def task2():
+        print(f"Сейчас {datetime.now().year} год {datetime.now().month} месяц {datetime.now().day} число")
+
+    def task3():
+        print(f"Сейчас {datetime.now().hour} часов {datetime.now().minute} минут {datetime.now().second} секунд {datetime.now().microsecond} микросекунд")
+
+class T0412():
+    def task1():
+        print(datetime.now().strftime("Сегодня %d.-.%m.-.%Y"), datetime.now().strftime("Время %H::%M::%S"), sep="\n")
+
+    def task2(days):
+        print(f"Через {days} {("день" if days == 1 else "дня" if days < 5 else "дней") if days % 100 < 20 else ("день" if days % 10 == 1 else "дня" if days % 10 < 5 else "дней")} будет {date.today() + timedelta(days=days)}")
+
+    def task3(date):
+        print(f"Осталось {(date - datetime.now().date()).days} {("день" if (date - datetime.now().date()).days == 1 else "дня" if (date - datetime.now().date()).days < 5 else "дней") if (date - datetime.now().date()).days % 100 < 20 else ("день" if (date - datetime.now().date()).days % 10 == 1 else "дня" if (date - datetime.now().date()).days % 10 < 5 else "дней")}" if date > datetime.now().date() else "Данный день сегодня" if date == datetime.now().date() else "Данный день прошёл")
+
+    def task4(date1, date2):
+        print(f"Разница: {int(fabs((date1 - date2).days))} {("день" if int(fabs((date1 - date2).days)) == 1 else "дня" if int(fabs((date1 - date2).days)) < 5 else "дней") if int(fabs((date1 - date2).days)) % 100 < 20 else ("день" if int(fabs((date1 - date2).days)) % 10 == 1 else "дня" if int(fabs((date1 - date2).days)) % 10 < 5 else "дней")}")
+
+    def task5(date):
+        years = datetime.now().year - date.year
+        months = datetime.now().month - date.month
+        days = datetime.now().day - date.day
+        if days < 0:
+            months -= 1
+            days += (datetime.now().date() - datetime.date(datetime.now().year if datetime.now().month != 1 else datetime.now().year - 1, datetime.now().month - 1, datetime.now().days)).days
+        if months < 0:
+            years -= 1
+            months += 12
+        print(f"Данная дата была {years} {("год" if years == 1 else "года" if years < 5 else "лет") if years % 100 < 20 else ("год" if years % 10 == 1 else "года" if years % 10 < 5 else "лет")}, {months} {"месяц" if months == 1 else "месяца" if months < 5 else "месяцев"} и {days} {"день" if days == 1 else "дня" if days < 5 else "дней"} назад")
