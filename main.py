@@ -10,12 +10,15 @@ from hub import Hub
 Hub.welcom()
 while True:
     print("______________________________________________________")
-    day = input("Введите дату урока(-ов)(дд.мм), 0 для выключения: ")
+    day = input("Введите дату урока(-ов)(дд.мм), 1 для отображения списка доступных дат, 0 для выключения: ")
     if day == "0":
         print("Завершение работы...")
         break
 
-    if day == "24.09":
+    if day == "1":
+        Hub.days()
+
+    elif day == "24.09":
         Hub.H2409(day)
 
     elif day == "25.09":
@@ -68,6 +71,27 @@ while True:
 
     elif day == "19.11":
         Hub.H1911(day)
+
+    elif day == "23.11":
+        Hub.H2311(day)
+
+    elif day == "24.11":
+        Hub.H2411(day)
+
+    elif day == "26.11":
+        Hub.H2611(day)
+
+    elif day == "30.11":
+        Hub.H3011(day)
+
+    elif day == "01.12":
+        Hub.H0112(day)
+
+    elif day == "03.12":
+        Hub.H0312(day)
+
+    elif day == "04.12":
+        Hub.H0412(day)
 
     else:
         print("Некорректный ввод")
