@@ -1,4 +1,5 @@
 import tasks
+from datetime import *
 
 
 # Шаблон для расширения
@@ -28,6 +29,11 @@ class Hub():
             " \\ \\ /\\ / /  |  _|   | |     | |     | | | | | |\\/| | |  _|",
             "  \\ V  V /   | |___  | |___  | |___  | |_| | | |  | | | |___ ",
             "   \\_/\\_/    |_____| |_____|  \\____|  \\___/  |_|  |_| |_____|"], sep="\n")
+
+    def days():
+        print("Доступные даты:",
+              *["|Сентябрь: |24.09| |25.09| |29.09|", "|Октябрь:  |02.10| |05.10| |12.10| |16.10| |19.10| |21.10| |23.10| |27.10| |28.10| |30.10|",
+                "|Ноябрь:   |02.11| |06.11| |16.11| |17.11| |19.11| |23.11| |24.11| |26.11| |30.11|", "|Декабрь:  |01.12| |03.12| |04.12|"], sep="\n")
         
     def H2409(day):
         while True:
@@ -313,5 +319,125 @@ class Hub():
                     tasks.T1911.task4()
                 elif task == "5":
                     tasks.T1911.task5()
+                else:
+                    print("Некорректный ввод")
+
+    def H2311(day):
+            while True:
+                print("______________________________________________________", f"Выбрана дата: {day}", sep="\n")
+                task = input("Введите номер задания(1-2, 0 для возвращения): ")
+                if task == "0":
+                    print("Возвращение к выбору даты...")
+                    break
+                elif task == "1":
+                    tasks.T2311.task1(int(input()), int(input()))
+                elif task == "2":
+                    tasks.T2311.task2(int(input()))
+                else:
+                    print("Некорректный ввод")
+
+    def H2411(day):
+            while True:
+                print("______________________________________________________", f"Выбрана дата: {day}", sep="\n")
+                task = input("Введите номер задания(1-3, 0 для возвращения): ")
+                if task == "0":
+                    print("Возвращение к выбору даты...")
+                    break
+                elif task == "1":
+                    tasks.T2411.task1(float(input()))
+                elif task == "2":
+                    tasks.T2411.task2(float(input()))
+                elif task == "3":
+                    tasks.T2411.task3(int(input()), int(input()))
+                else:
+                    print("Некорректный ввод")
+
+    def H2611(day):
+            while True:
+                print("______________________________________________________", f"Выбрана дата: {day}", sep="\n")
+                task = input("Введите номер задания(1-5, 0 для возвращения): ")
+                if task == "0":
+                    print("Возвращение к выбору даты...")
+                    break
+                elif task == "1":
+                    tasks.T2611.task1()
+                elif task == "2":
+                    tasks.T2611.task2()
+                elif task == "3":
+                    tasks.T2611.task3()
+                elif task == "4":
+                    if input("Хотите задать собственный список? (Y/N): ").lower() == "y":
+                        lst, fruit = [], input("Введите желаемый фрукт(0 для завершения): ")
+                        while fruit != "0":
+                            lst.append(fruit)
+                        tasks.T2611.task4(lst)
+                    else:
+                        tasks.T2611.task4()
+                elif task == "5":
+                    tasks.T2611.task5()
+                else:
+                    print("Некорректный ввод")
+
+    def H3011(day):
+            while True:
+                print("______________________________________________________", f"Выбрана дата: {day}", sep="\n")
+                task = input("Введите номер задания(1-2, 0 для возвращения): ")
+                if task == "0":
+                    print("Возвращение к выбору даты...")
+                    break
+                elif task == "1":
+                    tasks.T3011.task1()
+                elif task == "2":
+                    tasks.T3011.task2()
+                else:
+                    print("Некорректный ввод")
+
+    def H0112(day):
+            while True:
+                print("______________________________________________________", f"Выбрана дата: {day}", sep="\n")
+                task = input("Введите номер задания(1-2, 0 для возвращения): ")
+                if task == "0":
+                    print("Возвращение к выбору даты...")
+                    break
+                elif task == "1":
+                    tasks.T0112.task1()
+                elif task == "2":
+                    tasks.T0112.task2()
+                else:
+                    print("Некорректный ввод")
+
+    def H0312(day):
+            while True:
+                print("______________________________________________________", f"Выбрана дата: {day}", sep="\n")
+                task = input("Введите номер задания(1-3, 0 для возвращения): ")
+                if task == "0":
+                    print("Возвращение к выбору даты...")
+                    break
+                elif task == "1":
+                    tasks.T0312.task1()
+                elif task == "2":
+                    tasks.T0312.task2()
+                elif task == "3":
+                    tasks.T0312.task3()
+                else:
+                    print("Некорректный ввод")
+
+    def H0412(day):
+            while True:
+                print("______________________________________________________", f"Выбрана дата: {day}", sep="\n")
+                task = input("Введите номер задания(1-5, 0 для возвращения): ")
+                if task == "0":
+                    print("Возвращение к выбору даты...")
+                    break
+                elif task == "1":
+                    tasks.T0412.task1()
+                elif task == "2":
+                    tasks.T0412.task2(int(input()))
+                elif task == "3":
+                    tasks.T0412.task3(datetime.strptime(input("Введите дату(ДД.ММ.ГГГГ): "), "%d.%m.%Y").date())
+                elif task == "4":
+                    tasks.T0412.task4(datetime.strptime(input("Введите дату(ДД.ММ.ГГГГ): "), "%d.%m.%Y").date(), datetime.strptime(input("Введите дату(ДД.ММ.ГГГГ): "), "%d.%m.%Y").date())
+                elif task == "5":
+                    tasks.T0412.task5(datetime.strptime(input("Введите дату(ДД.ММ.ГГГГ): "), "%d.%m.%Y").date())
                 else:
                     print("Некорректный ввод")
