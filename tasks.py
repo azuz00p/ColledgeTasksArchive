@@ -3,6 +3,8 @@ from big_tasks.readers_diary import diary as task_1
 from random import *
 from statistics import *
 from datetime import *
+from tkinter import *
+import subprocess as otkryvashka
 
 # Шаблон для расширения
 """
@@ -305,4 +307,36 @@ class T0412():
         if months < 0:
             years -= 1
             months += 12
-        print(f"Данная дата была {years} {("год" if years == 1 else "года" if years < 5 else "лет") if years % 100 < 20 else ("год" if years % 10 == 1 else "года" if years % 10 < 5 else "лет")}, {months} {"месяц" if months == 1 else "месяца" if months < 5 else "месяцев"} и {days} {"день" if days == 1 else "дня" if days < 5 else "дней"} назад")
+        print(f"Данная дата была {years} {("год" if years == 1 else "года" if years < 5 else "лет") if years % 100 < 20 else ("год" if years % 10 == 1 else "года" if years % 10 < 5 else "лет")}, {months} {"месяц" if months == 1 else "месяца" if months < 5 else "месяцев"} и {days} {("день" if days == 1 else "дня" if days < 5 else "дней") if days % 100 < 20 else ("день" if days % 10 == 1 else "дня" if days % 10 < 5 else "дней")} назад")
+
+class T0712():
+    def task1():
+        window = Tk()
+        window.title("07.12.2026")
+        window.geometry("400x300")
+        Label(window, text="Бударин\nМаксим\nИИ-12/9").pack()
+        window.mainloop()
+
+class T0812():
+    def task1_click():
+        global button_label
+        print("Кнопка нажата!")
+        button_label.config(text="Кнопка была нажата")
+    def task1_click2():
+        print("Кнопка 2 нажата!")
+        button_label.config(text="Нажми на меня")
+    def task1():
+        window = Tk()
+        window.title("08.12.2026")
+        window.geometry("400x800")
+        window.config(background="indian red")
+        Label(window, text="The Great Текст", background="white", foreground="red", font=("Papyrus", 32)).pack(pady=20)
+        Label(window, text="Бударин\nМаксим\nИИ-12/9", background="black", foreground="blue", font=("Comic sans", 20)).pack(pady=40)
+        button_label = Button(window, text="Нажми на меня", font=("Arial", 26), command=T0812.task1_click)
+        button_label.pack(pady=20)
+        Button(window, text="RESET", font=("Comic sans", 26), command=T0812.task1_click2).pack()
+        window.mainloop()
+
+class T1012():
+    def task1():
+        otkryvashka.run(["python", "TK/t1012.py"])
