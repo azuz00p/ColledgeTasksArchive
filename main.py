@@ -93,5 +93,14 @@ while True:
     elif day == "04.12":
         Hub.H0412(day)
 
+    elif day == "07.12":
+        Hub.H0712(day)
+
+    elif day == "08.12":
+        Hub.H0812(day)
+
+    elif day == "10.12":
+        Hub.H1012(day)
+
     else:
         print("Некорректный ввод")
