@@ -11,7 +11,7 @@ def click2():
     text_mark.config(text="Text", background="black", foreground="white")
 
     window.config(background="black")
-    window.geometry("800x600")
+    window.geometry(f"800x600+{center_x}+{center_y}")
 
     bclick.config(background="white", foreground="black")
     breset.config(background="white", foreground="black")
@@ -34,13 +34,17 @@ def click3():
     winbg = f"{choice(["black", "white", "blue", "red", "yellow", "green", "purple"])}"
     window.config(background=winbg)
     papyrus.config(background=winbg)
+
     if randint(1, 20) == 20:
         window.geometry(f"{randint(1, 2000)}x{randint(1, 2000)}")   #CHAOS, CHAOS!
+    if randint(1, 20) == 20:
+        window.geometry(f"{window.winfo_width()}x{window.winfo_height()}+{randint(0, window.winfo_screenwidth() - 25)}+{randint(0, window.winfo_screenheight() - 25)}")
 
 
 window = Tk()
 window.title("Random project")
-window.geometry("800x600")
+center_x, center_y = (window.winfo_screenwidth() - 800) // 2, (window.winfo_screenheight() - 600) // 2
+window.geometry(f"800x600+{center_x}+{center_y}")
 window.config(background="black")
 window.resizable(width=False, height=False)
 
